@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Report - Product Review Analysis: Noise Colorfit Icon 2</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header .subtitle {
+            font-size: 1.4em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+        
+        header .product-name {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* Navigation Menu */
+        .nav-menu {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Executive Summary */
+        .executive-summary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            margin: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .executive-summary h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .summary-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .summary-card .value {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .summary-card .label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 2.2em;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title .icon {
+            font-size: 1.2em;
+        }
+        
+        .phase-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.5em;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        .stat-box .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box .stat-label {
+            font-size: 1.1em;
+            color: #666;
+        }
+        
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+        
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .info-card ul {
+            list-style: none;
+        }
+        
+        .info-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .positive-badge {
+            background: #4caf50;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .negative-badge {
+            background: #f44336;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .neutral-badge {
+            background: #ff9800;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        /* Cluster Cards */
+        .cluster-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .cluster-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .cluster-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .cluster-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .cluster-badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .rating-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Recommendations */
+        .recommendations {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        .recommendations h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .recommendations ul {
+            list-style: none;
+        }
+        
+        .recommendations li {
+            padding: 10px 0;
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .recommendations li:before {
+            content: "✓ ";
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📊 Complete Analysis Report</h1>
+            <p class="subtitle">Product Review Analysis Using Classical NLP Techniques</p>
+            <p class="product-name">Noise Colorfit Icon 2 Smartwatch - Flipkart Reviews</p>
+        </header>
+        
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <a href="#executive-summary" class="nav-btn">📋 Executive Summary</a>
+            <a href="#phase1" class="nav-btn">📥 Phase 1: Data Collection</a>
+            <a href="#phase2" class="nav-btn">🔍 Phase 2: NLP Analysis</a>
+            <a href="#phase3" class="nav-btn">🎯 Phase 3: Clustering & QA</a>
+            <a href="#insights" class="nav-btn">💡 Key Insights</a>
+            <a href="#recommendations" class="nav-btn">🎁 Recommendations</a>
+        </div>
+        
+        <!-- Executive Summary -->
+        <div class="executive-summary" id="executive-summary">
+            <h2>📋 Executive Summary</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                Comprehensive analysis of 400 customer reviews for Noise Colorfit Icon 2 Smartwatch using classical NLP techniques
+            </p>
+            
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="label">Total Reviews Analyzed</div>
+                    <div class="value">398</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Average Rating</div>
+                    <div class="value">4.54 ⭐</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Positive Sentiment</div>
+                    <div class="value">96.73%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Topics Discovered</div>
+                    <div class="value">5</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Clusters Identified</div>
+                    <div class="value">5</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Features Mentioned</div>
+                    <div class="value">21</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            
+            <!-- Phase 1: Data Collection & Cleaning -->
+            <div class="section" id="phase1">
+                <h2 class="section-title">
+                    <span class="icon">📥</span>
+                    Phase 1: Data Collection & Cleaning
+                    <span class="phase-badge">Data Pipeline</span>
+                </h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">400</div>
+                        <div class="stat-label">Reviews Scraped</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">398</div>
+                        <div class="stat-label">Reviews Cleaned</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">99.5%</div>
+                        <div class="stat-label">Data Quality</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">13</div>
+                        <div class="stat-label">Languages Detected</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="languageChart"></canvas>
+                </div>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3>🌐 Language Detection</h3>
+                        <ul>
+                            <li><strong>English:</strong> 352 reviews (88.4%)</li>
+                            <li><strong>Romanian:</strong> 11 reviews (2.8%)</li>
+                            <li><strong>Afrikaans:</strong> 10 reviews (2.5%)</li>
+                            <li><strong>French:</strong> 5 reviews (1.3%)</li>
+                            <li><strong>German:</strong> 5 reviews (1.3%)</li>
+                            <li><strong>Others:</strong> 15 reviews (3.7%)</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>🧹 Data Cleaning Pipeline</h3>
+                        <ul>
+                            <li>✓ HTML tag removal</li>
+                            <li>✓ URL and email extraction</li>
+                            <li>✓ Special character normalization</li>
+                            <li>✓ Tokenization (3,494 tokens)</li>
+                            <li>✓ Stop word removal</li>
+                            <li>✓ Lemmatization</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>🔄 Translation Process</h3>
+                        <ul>
+                            <li>✓ Language detection using Naive Bayes</li>
+                            <li>✓ Statistical Machine Translation</li>
+                            <li>✓ 46 non-English reviews translated</li>
+                            <li>✓ Sentiment consistency maintained</li>
+                            <li>✓ Google Translate API (SMT)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase 2: Syntactic & Semantic Analysis -->
+            <div class="section" id="phase2">
+                <h2 class="section-title">
+                    <span class="icon">🔍</span>
+                    Phase 2: Syntactic & Semantic Analysis
+                    <span class="phase-badge">NLP Processing</span>
+                </h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">3,494</div>
+                        <div class="stat-label">Tokens Analyzed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">116</div>
+                        <div class="stat-label">Entity Mentions</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">96.73%</div>
+                        <div class="stat-label">Positive Sentiment</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">LSA Topics</div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #667eea; margin: 30px 0 20px;">😊 Sentiment Analysis Results</h3>
+                <div class="chart-row">
+                    <div class="chart-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="topFeaturesChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3>😊 Sentiment Distribution</h3>
+                        <ul>
+                            <li><span class="positive-badge">Positive</span> 385 reviews (96.73%)</li>
+                            <li><span class="negative-badge">Negative</span> 9 reviews (2.26%)</li>
+                            <li><span class="neutral-badge">Neutral</span> 4 reviews (1.01%)</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>🔝 Top Features Mentioned</h3>
+                        <ul>
+                            <li>🔋 Battery - 43 mentions</li>
+                            <li>📱 Display - 42 mentions</li>
+                            <li>💰 Price - 40 mentions</li>
+                            <li>⚙️ Quality - 37 mentions</li>
+                            <li>📞 Calling - 34 mentions</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>📚 Topic Modeling (LSA)</h3>
+                        <ul>
+                            <li>Product Satisfaction - 36.2%</li>
+                            <li>Feature Satisfaction - 23.4%</li>
+                            <li>Excellence - 15.6%</li>
+                            <li>Quality & Performance - 14.8%</li>
+                            <li>Value for Money - 10.1%</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3 style="color: #667eea; margin: 30px 0 20px;">📊 Topic Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="topicsChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Phase 3: Clustering & Question Answering -->
+            <div class="section" id="phase3">
+                <h2 class="section-title">
+                    <span class="icon">🎯</span>
+                    Phase 3: Clustering & Question Answering
+                    <span class="phase-badge">Advanced Analysis</span>
+                </h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">K-Means Clusters</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">4.94</div>
+                        <div class="stat-label">Highest Rating ⭐</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">66.3%</div>
+                        <div class="stat-label">Largest Cluster</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">500</div>
+                        <div class="stat-label">TF-IDF Features</div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #667eea; margin: 30px 0 20px;">📦 Review Clusters</h3>
+                <div class="cluster-grid">
+                    <div class="cluster-card">
+                        <span class="cluster-badge">Cluster 0</span>
+                        <h3>Quality & Performance Focus</h3>
+                        <div class="rating-badge">⭐ 4.50 / 5</div>
+                        <p><strong>Size:</strong> 36 reviews (9.0%)</p>
+                        <p><strong>Theme:</strong> Emphasis on quality, good performance, backup</p>
+                        <p><strong>Sentiment:</strong> <span class="positive-badge">94.4% Positive</span></p>
+                    </div>
+                    
+                    <div class="cluster-card">
+                        <span class="cluster-badge">Cluster 1</span>
+                        <h3>General Satisfaction & Features</h3>
+                        <div class="rating-badge">⭐ 4.51 / 5</div>
+                        <p><strong>Size:</strong> 264 reviews (66.3%) 👥</p>
+                        <p><strong>Theme:</strong> Nice watch, awesome, best features, battery life</p>
+                        <p><strong>Sentiment:</strong> <span class="positive-badge">95.8% Positive</span></p>
+                    </div>
+                    
+                    <div class="cluster-card">
+                        <span class="cluster-badge">Cluster 2</span>
+                        <h3>Value for Money Focus</h3>
+                        <div class="rating-badge">⭐ 4.54 / 5</div>
+                        <p><strong>Size:</strong> 35 reviews (8.8%)</p>
+                        <p><strong>Theme:</strong> Value for money, worth it, good price</p>
+                        <p><strong>Sentiment:</strong> <span class="positive-badge">100% Positive</span></p>
+                    </div>
+                    
+                    <div class="cluster-card">
+                        <span class="cluster-badge">Cluster 3</span>
+                        <h3>Product Appreciation</h3>
+                        <div class="rating-badge">⭐ 4.56 / 5</div>
+                        <p><strong>Size:</strong> 45 reviews (11.3%)</p>
+                        <p><strong>Theme:</strong> Nice product, good product, awesome product</p>
+                        <p><strong>Sentiment:</strong> <span class="positive-badge">100% Positive</span></p>
+                    </div>
+                    
+                    <div class="cluster-card" style="border-left: 5px solid #f5576c;">
+                        <span class="cluster-badge" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">Cluster 4</span>
+                        <h3>Exceptional Satisfaction 🌟</h3>
+                        <div class="rating-badge" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); font-size: 1.8em;">⭐ 4.94 / 5</div>
+                        <p><strong>Size:</strong> 18 reviews (4.5%)</p>
+                        <p><strong>Theme:</strong> Amazing product, love it, very happy</p>
+                        <p><strong>Sentiment:</strong> <span class="positive-badge">100% Positive</span></p>
+                        <p style="margin-top: 10px; font-weight: bold; color: #f5576c;">🏆 HIGHEST RATED CLUSTER</p>
+                    </div>
+                </div>
+                
+                <h3 style="color: #667eea; margin: 30px 0 20px;">📊 Cluster Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="clusterChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Key Insights -->
+            <div class="section" id="insights">
+                <h2 class="section-title">
+                    <span class="icon">💡</span>
+                    Key Insights & Product Strengths
+                </h2>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3>✅ Product Strengths</h3>
+                        <ul>
+                            <li>💰 Excellent value for money (97.1% positive)</li>
+                            <li>📱 Good display quality (90.5% positive)</li>
+                            <li>🏗️ Solid build quality (92.1% positive)</li>
+                            <li>📞 Effective calling feature (85.3% positive)</li>
+                            <li>🔋 Reliable battery life (81.4% positive)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>⚠️ Areas to Monitor</h3>
+                        <ul>
+                            <li>🔋 Battery draining (14% negative mentions)</li>
+                            <li>📞 Calling clarity (11.8% negative)</li>
+                            <li>⚙️ Quality concerns (7.9% negative)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>🎯 Customer Priorities</h3>
+                        <ul>
+                            <li>1️⃣ Display quality and size (1.8")</li>
+                            <li>2️⃣ Value for money</li>
+                            <li>3️⃣ Battery backup</li>
+                            <li>4️⃣ Bluetooth calling</li>
+                            <li>5️⃣ Build quality</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recommendations -->
+            <div class="recommendations" id="recommendations">
+                <h3>🎁 Recommendations for Product Team</h3>
+                <ul>
+                    <li>Continue emphasizing value for money in marketing (97.1% customer satisfaction)</li>
+                    <li>Highlight the 1.8" display as a key differentiator (highly praised)</li>
+                    <li>Investigate battery optimization to address the 14% who reported draining issues</li>
+                    <li>Enhance call quality through software updates (11.8% reported clarity issues)</li>
+                    <li>Leverage the exceptional satisfaction cluster (Cluster 4) for testimonials and marketing</li>
+                    <li>Maintain current pricing strategy - customers feel it's worth the money</li>
+                    <li>Consider expanding sports modes beyond 60 (popular feature mentioned)</li>
+                    <li>Continue focus on quality - 92.1% satisfaction rate indicates strong performance</li>
+                </ul>
+            </div>
+            
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p><strong>Product Review Analysis System</strong></p>
+            <p>Classical NLP Techniques | No Transformers | Interpretable Results</p>
+            <p style="margin-top: 15px;">
+                <a href="phase1.html">View Phase 1 Details</a> | 
+                <a href="phase2.html">View Phase 2 Details</a> | 
+                <a href="phase3.html">View Phase 3 Details</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">
+                Total Reviews: 400 | Cleaned: 398 | Analysis Date: 2024
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // Language Distribution Chart
+        const languageCtx = document.getElementById('languageChart').getContext('2d');
+        new Chart(languageCtx, {
+            type: 'bar',
+            data: {
+                labels: ['English', 'Romanian', 'Afrikaans', 'French', 'German', 'Indonesian', 'Others'],
+                datasets: [{
+                    label: 'Number of Reviews',
+                    data: [352, 11, 10, 5, 5, 5, 10],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(240, 147, 251, 0.8)',
+                        'rgba(245, 87, 108, 0.8)',
+                        'rgba(17, 153, 142, 0.8)',
+                        'rgba(56, 239, 125, 0.8)',
+                        'rgba(255, 159, 64, 0.8)',
+                        'rgba(153, 102, 255, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(240, 147, 251, 1)',
+                        'rgba(245, 87, 108, 1)',
+                        'rgba(17, 153, 142, 1)',
+                        'rgba(56, 239, 125, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Language Distribution in Reviews',
+                        font: { size: 18, weight: 'bold' }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Number of Reviews' }
+                    }
+                }
+            }
+        });
+        
+        // Sentiment Analysis Chart
+        const sentimentCtx = document.getElementById('sentimentChart').getContext('2d');
+        new Chart(sentimentCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Positive (96.73%)', 'Negative (2.26%)', 'Neutral (1.01%)'],
+                datasets: [{
+                    data: [385, 9, 4],
+                    backgroundColor: [
+                        'rgba(76, 175, 80, 0.8)',
+                        'rgba(244, 67, 54, 0.8)',
+                        'rgba(255, 152, 0, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(76, 175, 80, 1)',
+                        'rgba(244, 67, 54, 1)',
+                        'rgba(255, 152, 0, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Sentiment Distribution (VADER + TextBlob)',
+                        font: { size: 18, weight: 'bold' }
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        
+        // Top Features Chart
+        const featuresCtx = document.getElementById('topFeaturesChart').getContext('2d');
+        new Chart(featuresCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Battery', 'Display', 'Price', 'Quality', 'Calling'],
+                datasets: [{
+                    label: 'Mentions',
+                    data: [43, 42, 40, 37, 34],
+                    backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Top 5 Features Mentioned (NER)',
+                        font: { size: 18, weight: 'bold' }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Number of Mentions' }
+                    }
+                }
+            }
+        });
+        
+        // Topics Chart
+        const topicsCtx = document.getElementById('topicsChart').getContext('2d');
+        new Chart(topicsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Product Satisfaction (36.2%)',
+                    'Feature Satisfaction (23.4%)',
+                    'Excellence (15.6%)',
+                    'Quality & Performance (14.8%)',
+                    'Value for Money (10.1%)'
+                ],
+                datasets: [{
+                    data: [36.2, 23.4, 15.6, 14.8, 10.1],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(240, 147, 251, 0.8)',
+                        'rgba(245, 87, 108, 0.8)',
+                        'rgba(17, 153, 142, 0.8)',
+                        'rgba(56, 239, 125, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(240, 147, 251, 1)',
+                        'rgba(245, 87, 108, 1)',
+                        'rgba(17, 153, 142, 1)',
+                        'rgba(56, 239, 125, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '5 Topics Discovered (LSA - Latent Semantic Analysis)',
+                        font: { size: 18, weight: 'bold' }
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        
+        // Cluster Distribution Chart
+        const clusterCtx = document.getElementById('clusterChart').getContext('2d');
+        new Chart(clusterCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Cluster 0\nQuality & Performance',
+                    'Cluster 1\nGeneral Satisfaction',
+                    'Cluster 2\nValue for Money',
+                    'Cluster 3\nProduct Appreciation',
+                    'Cluster 4\nExceptional Satisfaction'
+                ],
+                datasets: [{
+                    label: 'Average Rating',
+                    data: [4.50, 4.51, 4.54, 4.56, 4.94],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(240, 147, 251, 0.9)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(245, 87, 108, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Cluster Ratings Comparison (K-Means)',
+                        font: { size: 18, weight: 'bold' }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 4.4,
+                        max: 5.0,
+                        title: { display: true, text: 'Average Rating (out of 5)' }
+                    }
+                }
+            }
+        });
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

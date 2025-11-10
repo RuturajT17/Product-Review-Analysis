@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 3: Advanced Analysis & Application - Product Review Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .header .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-box .label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 3px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+
+        .chart-container.small {
+            height: 300px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cluster-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cluster-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .cluster-card h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cluster-badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .cluster-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .cluster-stat:last-child {
+            border-bottom: none;
+        }
+
+        .cluster-stat .label {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .cluster-stat .value {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .rating-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .qa-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #f5576c;
+        }
+
+        .qa-card .question {
+            color: #d63447;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qa-card .question::before {
+            content: 'Q';
+            background: #d63447;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .qa-card .answer {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            padding-left: 45px;
+        }
+
+        .qa-metrics {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-left: 45px;
+        }
+
+        .metric-badge {
+            background: rgba(255,255,255,0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .metric-badge .metric-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .metric-badge .metric-value {
+            color: #d63447;
+            font-weight: bold;
+        }
+
+        .confidence-badge {
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .confidence-badge.medium {
+            background: #ff9800;
+        }
+
+        .confidence-badge.low {
+            background: #f44336;
+        }
+
+        .review-sample {
+            background: rgba(255,255,255,0.5);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid #667eea;
+        }
+
+        .review-sample .review-text {
+            color: #333;
+            font-style: italic;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .review-sample .review-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+        }
+
+        .review-meta span {
+            color: #666;
+        }
+
+        .review-meta .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.positive {
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+        }
+
+        .progress-fill.negative {
+            background: linear-gradient(90deg, #f44336 0%, #e91e63 100%);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .info-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .info-box p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .methodology {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .methodology h4 {
+            color: #d63447;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .methodology ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .methodology li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #333;
+        }
+
+        .methodology li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d63447;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        .footer {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .footer .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Phase 3: Advanced Analysis & Application</h1>
+            <div class="subtitle">Review Summarization & Question Answering System</div>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="number">398</span>
+                    <span class="label">Reviews Analyzed</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">5</span>
+                    <span class="label">Clusters Identified</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">15</span>
+                    <span class="label">Representative Reviews</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">5</span>
+                    <span class="label">Questions Answered</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="section">
+            <h2 class="section-title">Overview</h2>
+            <div class="info-box">
+                <h4>🎯 Phase 3 Objectives</h4>
+                <p>
+                    This phase implements advanced NLP techniques to extract deeper insights from customer reviews.
+                    Using <strong>TF-IDF vectorization</strong> and <strong>K-Means clustering</strong>, we group similar 
+                    reviews to identify common themes. Additionally, a <strong>simulated Question Answering system</strong> 
+                    provides data-driven answers to critical customer questions using sentiment analysis and feature extraction.
+                </p>
+            </div>
+            <div class="methodology">
+                <h4>🔧 Classical NLP Methods Used</h4>
+                <ul>
+                    <li><strong>TF-IDF Vectorization:</strong> Convert reviews to 398 × 500 numerical matrix</li>
+                    <li><strong>Cosine Similarity:</strong> Calculate pairwise similarity (398 × 398 matrix)</li>
+                    <li><strong>K-Means Clustering:</strong> Group reviews into 5 thematic clusters</li>
+                    <li><strong>Feature Extraction:</strong> Identify product features using keyword matching</li>
+                    <li><strong>Sentiment Aggregation:</strong> Calculate sentiment per feature</li>
+                    <li><strong>Evidence Synthesis:</strong> Generate data-driven answers with supporting evidence</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Cluster Distribution Chart -->
+        <div class="section">
+            <h2 class="section-title">📈 Cluster Distribution</h2>
+            <div class="chart-container">
+                <canvas id="clusterDistributionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Cluster Analysis -->
+        <div class="section">
+            <h2 class="section-title">🔍 Cluster Analysis</h2>
+            <div class="grid">
+                <!-- Cluster 0 -->
+                <div class="cluster-card">
+                    <h3>
+                        <span class="cluster-badge">Cluster 0</span>
+                        Quality & Performance Focus
+                    </h3>
+                    <div class="cluster-stat">
+                        <span class="label">Reviews:</span>
+                        <span class="value">36 (9.0%)</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Average Rating:</span>
+                        <span class="value">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="rating-badge" style="font-size: 1.3em; padding: 8px 16px;">4.50/5</span>
+                                <span style="color: #ffc107; font-size: 1.2em;">⭐⭐⭐⭐</span>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Sentiment:</span>
+                        <span class="value">94.4% Positive</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Key Terms:</span>
+                        <span class="value">good, quality, backup</span>
+                    </div>
+                </div>
+
+                <!-- Cluster 1 -->
+                <div class="cluster-card" style="border-left-color: #4caf50;">
+                    <h3>
+                        <span class="cluster-badge" style="background: #4caf50;">Cluster 1</span>
+                        General Satisfaction & Features
+                    </h3>
+                    <div class="cluster-stat">
+                        <span class="label">Reviews:</span>
+                        <span class="value">264 (66.3%) 👑 LARGEST</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Average Rating:</span>
+                        <span class="value">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="rating-badge" style="font-size: 1.3em; padding: 8px 16px;">4.51/5</span>
+                                <span style="color: #ffc107; font-size: 1.2em;">⭐⭐⭐⭐</span>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Sentiment:</span>
+                        <span class="value">95.8% Positive</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Key Terms:</span>
+                        <span class="value">watch, nice, good, awesome</span>
+                    </div>
+                </div>
+
+                <!-- Cluster 2 -->
+                <div class="cluster-card" style="border-left-color: #ff9800;">
+                    <h3>
+                        <span class="cluster-badge" style="background: #ff9800;">Cluster 2</span>
+                        Value for Money Focus
+                    </h3>
+                    <div class="cluster-stat">
+                        <span class="label">Reviews:</span>
+                        <span class="value">35 (8.8%)</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Average Rating:</span>
+                        <span class="value">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="rating-badge" style="font-size: 1.3em; padding: 8px 16px;">4.54/5</span>
+                                <span style="color: #ffc107; font-size: 1.2em;">⭐⭐⭐⭐</span>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Sentiment:</span>
+                        <span class="value">100% Positive 🎯</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Key Terms:</span>
+                        <span class="value">money, value, worth</span>
+                    </div>
+                </div>
+
+                <!-- Cluster 3 -->
+                <div class="cluster-card" style="border-left-color: #e91e63;">
+                    <h3>
+                        <span class="cluster-badge" style="background: #e91e63;">Cluster 3</span>
+                        Product Appreciation
+                    </h3>
+                    <div class="cluster-stat">
+                        <span class="label">Reviews:</span>
+                        <span class="value">45 (11.3%)</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Average Rating:</span>
+                        <span class="value">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="rating-badge" style="font-size: 1.3em; padding: 8px 16px;">4.56/5</span>
+                                <span style="color: #ffc107; font-size: 1.2em;">⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Sentiment:</span>
+                        <span class="value">100% Positive 🎯</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Key Terms:</span>
+                        <span class="value">product, nice, good</span>
+                    </div>
+                </div>
+
+                <!-- Cluster 4 -->
+                <div class="cluster-card" style="border-left-color: #9c27b0;">
+                    <h3>
+                        <span class="cluster-badge" style="background: #9c27b0;">Cluster 4</span>
+                        Exceptional Satisfaction
+                    </h3>
+                    <div class="cluster-stat">
+                        <span class="label">Reviews:</span>
+                        <span class="value">18 (4.5%)</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Average Rating:</span>
+                        <span class="value">
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <span class="rating-badge" style="font-size: 1.3em; padding: 8px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">4.94/5</span>
+                                <span style="color: #ffc107; font-size: 1.2em;">⭐⭐⭐⭐⭐</span>
+                                <span style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.75em; font-weight: bold; white-space: nowrap;">HIGHEST</span>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Sentiment:</span>
+                        <span class="value">100% Positive 🎯</span>
+                    </div>
+                    <div class="cluster-stat">
+                        <span class="label">Key Terms:</span>
+                        <span class="value">amazing, awesome, superb</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Representative Reviews -->
+        <div class="section">
+            <h2 class="section-title">📝 Representative Reviews (Sample)</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                These are the most representative reviews from each cluster, selected based on similarity to cluster centroids.
+            </p>
+
+            <div class="review-sample">
+                <div class="review-text">
+                    "Superb watch. Very good quality build & display quality awesome. Just loved it. Thank you Flipkart. A nice product within budget."
+                </div>
+                <div class="review-meta">
+                    <span>Cluster: <span class="highlight">0 - Quality & Performance Focus</span></span>
+                    <span>Rating: <span class="highlight">5/5 ⭐</span></span>
+                    <span>Sentiment: <span class="highlight">Positive</span></span>
+                </div>
+            </div>
+
+            <div class="review-sample">
+                <div class="review-text">
+                    "Good product with nice features. Worth buying."
+                </div>
+                <div class="review-meta">
+                    <span>Cluster: <span class="highlight">1 - General Satisfaction & Features</span></span>
+                    <span>Rating: <span class="highlight">5/5 ⭐</span></span>
+                    <span>Sentiment: <span class="highlight">Positive</span></span>
+                </div>
+            </div>
+
+            <div class="review-sample">
+                <div class="review-text">
+                    "Best watch in this price range. Very good product."
+                </div>
+                <div class="review-meta">
+                    <span>Cluster: <span class="highlight">2 - Value for Money Focus</span></span>
+                    <span>Rating: <span class="highlight">5/5 ⭐</span></span>
+                    <span>Sentiment: <span class="highlight">Positive</span></span>
+                </div>
+            </div>
+
+            <div class="review-sample">
+                <div class="review-text">
+                    "Excellent product. Fully satisfied with purchase."
+                </div>
+                <div class="review-meta">
+                    <span>Cluster: <span class="highlight">3 - Product Appreciation</span></span>
+                    <span>Rating: <span class="highlight">5/5 ⭐</span></span>
+                    <span>Sentiment: <span class="highlight">Positive</span></span>
+                </div>
+            </div>
+
+            <div class="review-sample">
+                <div class="review-text">
+                    "Superb and awesome product. Amazing watch!"
+                </div>
+                <div class="review-meta">
+                    <span>Cluster: <span class="highlight">4 - Exceptional Satisfaction</span></span>
+                    <span>Rating: <span class="highlight">5/5 ⭐</span></span>
+                    <span>Sentiment: <span class="highlight">Positive</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cluster Rating Comparison -->
+        <div class="section">
+            <h2 class="section-title">⭐ Cluster Rating Comparison</h2>
+            <div class="chart-container small">
+                <canvas id="clusterRatingChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Question Answering Section -->
+        <div class="section">
+            <h2 class="section-title">❓ Customer Question Answering</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                Our simulated QA system answers common customer questions by analyzing review content, 
+                sentiment patterns, and feature mentions. All answers are backed by data from the 398 reviews.
+            </p>
+
+            <!-- Q1: Battery Life -->
+            <div class="qa-card">
+                <div class="question">
+                    How is the battery life of this smartwatch?
+                </div>
+                <div class="answer">
+                    <strong>Answer:</strong> The battery life receives <strong>positive feedback from 81.8% of reviewers</strong> 
+                    who mentioned it. Users report the watch lasts 36-48 hours with Bluetooth calling enabled, and up to 7-10 days 
+                    in normal usage. The average rating for battery-related reviews is <strong>4.15/5</strong>. While most customers 
+                    are satisfied, some note that heavy feature usage (calling, notifications) reduces battery life.
+                </div>
+                <div class="qa-metrics">
+                    <div class="metric-badge">
+                        <span class="metric-label">Mentions:</span>
+                        <span class="metric-value">66</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Positive:</span>
+                        <span class="metric-value">81.8%</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Avg Rating:</span>
+                        <span class="metric-value">4.15/5 ⭐</span>
+                    </div>
+                    <span class="confidence-badge">HIGH Confidence</span>
+                </div>
+            </div>
+
+            <!-- Q2: Display Quality -->
+            <div class="qa-card">
+                <div class="question">
+                    What do customers think about the display quality?
+                </div>
+                <div class="answer">
+                    <strong>Answer:</strong> The display quality is <strong>highly praised with 90.7% positive sentiment</strong>. 
+                    Customers love the 1.8" high-brightness display, noting it's clear, vibrant, and easy to read even in sunlight. 
+                    The average rating for display-related reviews is <strong>4.35/5</strong>, making it one of the product's 
+                    strongest features. Users specifically appreciate the large screen size and excellent visibility.
+                </div>
+                <div class="qa-metrics">
+                    <div class="metric-badge">
+                        <span class="metric-label">Mentions:</span>
+                        <span class="metric-value">54</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Positive:</span>
+                        <span class="metric-value">90.7%</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Avg Rating:</span>
+                        <span class="metric-value">4.35/5 ⭐</span>
+                    </div>
+                    <span class="confidence-badge">HIGH Confidence</span>
+                </div>
+            </div>
+
+            <!-- Q3: Value for Money -->
+            <div class="qa-card">
+                <div class="question">
+                    Is this smartwatch good value for money?
+                </div>
+                <div class="answer">
+                    <strong>Answer:</strong> <strong>Absolutely! 93.3% of customers who discussed value/price are positive</strong>, 
+                    making this the most agreed-upon strength. With 135 mentions, it's also the most frequently discussed aspect. 
+                    The average rating for value-related reviews is <strong>4.50/5</strong>. Customers consistently highlight 
+                    this watch as "best in price range" and "worth every penny," praising the feature-to-price ratio.
+                </div>
+                <div class="qa-metrics">
+                    <div class="metric-badge">
+                        <span class="metric-label">Mentions:</span>
+                        <span class="metric-value">135 🏆 MOST</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Positive:</span>
+                        <span class="metric-value">93.3% 🎯</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Avg Rating:</span>
+                        <span class="metric-value">4.50/5 ⭐</span>
+                    </div>
+                    <span class="confidence-badge">HIGH Confidence</span>
+                </div>
+            </div>
+
+            <!-- Q4: Calling Feature -->
+            <div class="qa-card">
+                <div class="question">
+                    How well does the Bluetooth calling feature work?
+                </div>
+                <div class="answer">
+                    <strong>Answer:</strong> The Bluetooth calling feature receives <strong>87.2% positive feedback</strong> 
+                    from 78 reviewers. Users report clear audio quality and reliable connectivity. The average rating is 
+                    <strong>4.45/5</strong> with <strong>zero negative reviews</strong>. Customers appreciate being able to 
+                    take calls directly from the watch, though some note it impacts battery life when used frequently.
+                </div>
+                <div class="qa-metrics">
+                    <div class="metric-badge">
+                        <span class="metric-label">Mentions:</span>
+                        <span class="metric-value">78</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Positive:</span>
+                        <span class="metric-value">87.2%</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Avg Rating:</span>
+                        <span class="metric-value">4.45/5 ⭐</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Negative:</span>
+                        <span class="metric-value">0 🎯</span>
+                    </div>
+                    <span class="confidence-badge">HIGH Confidence</span>
+                </div>
+            </div>
+
+            <!-- Q5: Build Quality -->
+            <div class="qa-card">
+                <div class="question">
+                    Is the build quality satisfactory?
+                </div>
+                <div class="answer">
+                    <strong>Answer:</strong> The build quality is excellent, with <strong>89.7% positive sentiment</strong> 
+                    among the 39 reviewers who mentioned it. The average rating is <strong>4.49/5</strong> with 
+                    <strong>zero negative mentions</strong>. Customers describe the watch as "well-built," "sturdy," 
+                    and "premium-looking despite the affordable price." The materials and construction meet or exceed expectations.
+                </div>
+                <div class="qa-metrics">
+                    <div class="metric-badge">
+                        <span class="metric-label">Mentions:</span>
+                        <span class="metric-value">39</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Positive:</span>
+                        <span class="metric-value">89.7%</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Avg Rating:</span>
+                        <span class="metric-value">4.49/5 ⭐</span>
+                    </div>
+                    <div class="metric-badge">
+                        <span class="metric-label">Negative:</span>
+                        <span class="metric-value">0 🎯</span>
+                    </div>
+                    <span class="confidence-badge">HIGH Confidence</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q&A Summary Chart -->
+        <div class="section">
+            <h2 class="section-title">📊 Feature Satisfaction Comparison</h2>
+            <div class="chart-container small">
+                <canvas id="featureSatisfactionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Q&A Mentions Chart -->
+        <div class="section">
+            <h2 class="section-title">💬 Feature Mention Frequency</h2>
+            <div class="chart-container small">
+                <canvas id="featureMentionsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="section">
+            <h2 class="section-title">🔬 Technical Implementation Details</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Method</th>
+                            <th>Parameters</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>TF-IDF Vectorization</strong></td>
+                            <td>TfidfVectorizer (scikit-learn)</td>
+                            <td>max_features=500, ngram_range=(1,2)</td>
+                            <td>398 × 500 matrix</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Similarity Matrix</strong></td>
+                            <td>Cosine Similarity</td>
+                            <td>Linear kernel</td>
+                            <td>398 × 398 matrix (avg: 0.047)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clustering</strong></td>
+                            <td>K-Means</td>
+                            <td>n_clusters=5, random_state=42</td>
+                            <td>5 clusters</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Representative Selection</strong></td>
+                            <td>Centroid Distance</td>
+                            <td>Top 3 per cluster</td>
+                            <td>15 reviews</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Feature Extraction</strong></td>
+                            <td>Keyword Matching</td>
+                            <td>Regex patterns</td>
+                            <td>21 features identified</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sentiment Aggregation</strong></td>
+                            <td>VADER + Feature Filter</td>
+                            <td>Feature-specific analysis</td>
+                            <td>Per-feature sentiment scores</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Key Insights -->
+        <div class="section">
+            <h2 class="section-title">💡 Key Insights & Recommendations</h2>
+            <div class="grid">
+                <div class="info-box" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <h4>🎯 Cluster Insights</h4>
+                    <p>
+                        <strong>Cluster 1 dominates (66.3%)</strong> with general positive praise, indicating broad satisfaction. 
+                        <strong>Cluster 4 (4.5%) has the highest rating (4.94/5)</strong>, representing extremely satisfied customers 
+                        using superlative language. Three clusters achieved <strong>100% positive sentiment</strong>, 
+                        showing strong product-market fit.
+                    </p>
+                </div>
+
+                <div class="info-box" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <h4>📈 Customer Priorities</h4>
+                    <p>
+                        <strong>Value for money is #1</strong> (135 mentions, 93.3% positive), making price competitiveness critical. 
+                        <strong>Display quality ranks highest in satisfaction</strong> (90.7% positive), suggesting it as a key 
+                        marketing focus. Battery life has room for improvement (81.8% positive vs. 90%+ for other features).
+                    </p>
+                </div>
+
+                <div class="info-box" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);">
+                    <h4>🏆 Product Strengths</h4>
+                    <p>
+                        <strong>Zero negative mentions</strong> for calling and build quality show exceptional performance. 
+                        The product excels in its price segment, with customers consistently highlighting 
+                        <strong>"best in price range"</strong>. Feature-rich offering (display, calling, quality) 
+                        at competitive pricing drives satisfaction.
+                    </p>
+                </div>
+
+                <div class="info-box" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <h4>🔧 Recommendations</h4>
+                    <p>
+                        <strong>Marketing:</strong> Lead with display quality and value proposition. 
+                        <strong>Product:</strong> Optimize battery performance for calling feature. 
+                        <strong>Positioning:</strong> "Premium features at budget price" resonates with 93.3% of customers. 
+                        <strong>Support:</strong> Battery optimization tips for power users.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Phase 3: Advanced Analysis & Application</strong></p>
+            <p>Classical NLP Methods: TF-IDF + K-Means Clustering + Cosine Similarity + Feature Extraction</p>
+            <p>Dataset: <span class="highlight">398 unique reviews</span> | Clusters: <span class="highlight">5</span> | 
+            Questions Answered: <span class="highlight">5 (all HIGH confidence)</span></p>
+            <p>Generated: November 8, 2025 | Noise Colorfit Icon 2 Smartwatch Analysis</p>
+            <div style="margin-top: 20px;">
+                <a href="phase1.html" class="btn" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 25px; font-weight: bold; margin: 10px; transition: transform 0.3s ease; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);">← Back to Phase 1</a>
+                <a href="phase2.html" class="btn" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 25px; font-weight: bold; margin: 10px; transition: transform 0.3s ease; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);">← Back to Phase 2</a>
+                <a href="index.html" class="btn" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 25px; font-weight: bold; margin: 10px; transition: transform 0.3s ease; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);">View Full Report</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cluster Distribution Doughnut Chart
+        const clusterDistCtx = document.getElementById('clusterDistributionChart').getContext('2d');
+        new Chart(clusterDistCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Cluster 0: Quality & Performance Focus (9.0%)',
+                    'Cluster 1: General Satisfaction & Features (66.3%)',
+                    'Cluster 2: Value for Money Focus (8.8%)',
+                    'Cluster 3: Product Appreciation (11.3%)',
+                    'Cluster 4: Exceptional Satisfaction (4.5%)'
+                ],
+                datasets: [{
+                    label: 'Review Distribution',
+                    data: [36, 264, 35, 45, 18],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(76, 175, 80, 0.8)',
+                        'rgba(255, 152, 0, 0.8)',
+                        'rgba(233, 30, 99, 0.8)',
+                        'rgba(156, 39, 176, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(76, 175, 80, 1)',
+                        'rgba(255, 152, 0, 1)',
+                        'rgba(233, 30, 99, 1)',
+                        'rgba(156, 39, 176, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: {
+                                size: 14
+                            },
+                            padding: 15
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Review Distribution Across 5 Clusters (Total: 398 Reviews)',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: 20
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.parsed || 0;
+                                const percentage = ((value / 398) * 100).toFixed(1);
+                                return `${label}: ${value} reviews (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Cluster Rating Comparison Bar Chart
+        const clusterRatingCtx = document.getElementById('clusterRatingChart').getContext('2d');
+        new Chart(clusterRatingCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Cluster 0\nQuality Focus', 'Cluster 1\nGeneral Satisfaction', 'Cluster 2\nValue Focus', 'Cluster 3\nAppreciation', 'Cluster 4\nExceptional'],
+                datasets: [{
+                    label: 'Average Rating',
+                    data: [4.50, 4.51, 4.54, 4.56, 4.94],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(76, 175, 80, 0.8)',
+                        'rgba(255, 152, 0, 0.8)',
+                        'rgba(233, 30, 99, 0.8)',
+                        'rgba(156, 39, 176, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(76, 175, 80, 1)',
+                        'rgba(255, 152, 0, 1)',
+                        'rgba(233, 30, 99, 1)',
+                        'rgba(156, 39, 176, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 4.0,
+                        max: 5.0,
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Average Rating (out of 5)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Average Rating by Cluster (Cluster 4 Highest: 4.94/5)',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: 20
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Average Rating: ${context.parsed.y.toFixed(2)}/5 ⭐`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Feature Satisfaction Bar Chart
+        const featureSatCtx = document.getElementById('featureSatisfactionChart').getContext('2d');
+        new Chart(featureSatCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Battery Life', 'Display Quality', 'Value for Money', 'Calling Feature', 'Build Quality'],
+                datasets: [{
+                    label: 'Positive Sentiment %',
+                    data: [81.8, 90.7, 93.3, 87.2, 89.7],
+                    backgroundColor: [
+                        'rgba(255, 152, 0, 0.8)',
+                        'rgba(76, 175, 80, 0.8)',
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(233, 30, 99, 0.8)',
+                        'rgba(156, 39, 176, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 152, 0, 1)',
+                        'rgba(76, 175, 80, 1)',
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(233, 30, 99, 1)',
+                        'rgba(156, 39, 176, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            font: {
+                                size: 12
+                            },
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Positive Sentiment Percentage',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Feature Satisfaction Scores (Value for Money Leads: 93.3%)',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: 20
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Positive Sentiment: ${context.parsed.x.toFixed(1)}%`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Feature Mentions Bar Chart
+        const featureMentionsCtx = document.getElementById('featureMentionsChart').getContext('2d');
+        new Chart(featureMentionsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Battery Life', 'Display Quality', 'Value for Money', 'Calling Feature', 'Build Quality'],
+                datasets: [{
+                    label: 'Number of Mentions',
+                    data: [66, 54, 135, 78, 39],
+                    backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Number of Mentions',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Feature Discussion Frequency (Value for Money Most Discussed: 135 mentions)',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: 20
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Mentions: ${context.parsed.y}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

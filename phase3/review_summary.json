@@ -1,0 +1,792 @@
+{
+  "n_reviews": 398,
+  "n_clusters": 5,
+  "cluster_analysis": {
+    "0": {
+      "size": 36,
+      "percentage": 9.045226130653267,
+      "avg_rating": 4.5,
+      "themes": [
+        [
+          "good read",
+          0.40896242463444876
+        ],
+        [
+          "good",
+          0.3043393803768363
+        ],
+        [
+          "quality",
+          0.09865794980240415
+        ],
+        [
+          "good quality",
+          0.0938901925596052
+        ],
+        [
+          "quality read",
+          0.07452250158431853
+        ],
+        [
+          "product good",
+          0.04323536568662236
+        ],
+        [
+          "backup good",
+          0.04306756800188386
+        ],
+        [
+          "product",
+          0.04183711925121179
+        ],
+        [
+          "quality good",
+          0.040991775072856944
+        ],
+        [
+          "backup",
+          0.038158474727094834
+        ]
+      ],
+      "sentiment_distribution": {
+        "positive": 34,
+        "negative": 1,
+        "neutral": 1
+      }
+    },
+    "1": {
+      "size": 264,
+      "percentage": 66.33165829145729,
+      "avg_rating": 4.507575757575758,
+      "themes": [
+        [
+          "watch",
+          0.08744835801045514
+        ],
+        [
+          "nice",
+          0.05364865226374981
+        ],
+        [
+          "good",
+          0.047909869410060604
+        ],
+        [
+          "watch read",
+          0.04312579929637588
+        ],
+        [
+          "awesome",
+          0.0383589502582977
+        ],
+        [
+          "best",
+          0.036828130473389356
+        ],
+        [
+          "nice watch",
+          0.03603732024533278
+        ],
+        [
+          "product",
+          0.03409237422328585
+        ],
+        [
+          "price",
+          0.029323840882859394
+        ],
+        [
+          "battery",
+          0.027537825821982716
+        ]
+      ],
+      "sentiment_distribution": {
+        "positive": 253,
+        "negative": 8,
+        "neutral": 3
+      }
+    },
+    "2": {
+      "size": 35,
+      "percentage": 8.793969849246231,
+      "avg_rating": 4.542857142857143,
+      "themes": [
+        [
+          "money",
+          0.30087516250470125
+        ],
+        [
+          "money read",
+          0.24488248009159738
+        ],
+        [
+          "value money",
+          0.21499109565033106
+        ],
+        [
+          "value",
+          0.2129786150487654
+        ],
+        [
+          "worth money",
+          0.09444305535281076
+        ],
+        [
+          "good",
+          0.08171670759458423
+        ],
+        [
+          "worth",
+          0.08094053043891404
+        ],
+        [
+          "product",
+          0.06085865527482035
+        ],
+        [
+          "watch",
+          0.051416706403556466
+        ],
+        [
+          "nice",
+          0.05126623758866112
+        ]
+      ],
+      "sentiment_distribution": {
+        "positive": 35
+      }
+    },
+    "3": {
+      "size": 45,
+      "percentage": 11.306532663316583,
+      "avg_rating": 4.555555555555555,
+      "themes": [
+        [
+          "product read",
+          0.3328923654248616
+        ],
+        [
+          "product",
+          0.2701122624251943
+        ],
+        [
+          "nice",
+          0.2476436343421543
+        ],
+        [
+          "nice product",
+          0.18804958192569912
+        ],
+        [
+          "good product",
+          0.14949953444403882
+        ],
+        [
+          "good",
+          0.09555912223641753
+        ],
+        [
+          "nice read",
+          0.09066551944251029
+        ],
+        [
+          "awesome product",
+          0.05847664588525848
+        ],
+        [
+          "awesome",
+          0.04663686023345087
+        ],
+        [
+          "best product",
+          0.0303003264302104
+        ]
+      ],
+      "sentiment_distribution": {
+        "positive": 45
+      }
+    },
+    "4": {
+      "size": 18,
+      "percentage": 4.522613065326634,
+      "avg_rating": 4.944444444444445,
+      "themes": [
+        [
+          "amazing",
+          0.395827786604431
+        ],
+        [
+          "amazing product",
+          0.28051295353342276
+        ],
+        [
+          "product",
+          0.18369154883811079
+        ],
+        [
+          "product read",
+          0.15413144684067318
+        ],
+        [
+          "amazing read",
+          0.07771051292224795
+        ],
+        [
+          "amazing watch",
+          0.058842953496713694
+        ],
+        [
+          "love",
+          0.05114163751331291
+        ],
+        [
+          "look",
+          0.046553963225472346
+        ],
+        [
+          "happy",
+          0.04309753838351838
+        ],
+        [
+          "watch",
+          0.04305732342006203
+        ]
+      ],
+      "sentiment_distribution": {
+        "positive": 18
+      }
+    }
+  },
+  "representative_reviews": {
+    "0": [
+      {
+        "index": 58,
+        "comment": "Good READ MORE",
+        "cleaned_text": "good read more",
+        "rating": 4,
+        "similarity_to_center": 0.9108494808677476,
+        "avg_similarity_in_cluster": 0.5069272287029916
+      },
+      {
+        "index": 194,
+        "comment": "Very good👍 READ MORE",
+        "cleaned_text": "very good read more",
+        "rating": 4,
+        "similarity_to_center": 0.9108494808677476,
+        "avg_similarity_in_cluster": 0.5069272287029916
+      },
+      {
+        "index": 301,
+        "comment": "Results good👍 READ MORE",
+        "cleaned_text": "results good read more",
+        "rating": 5,
+        "similarity_to_center": 0.9108494808677476,
+        "avg_similarity_in_cluster": 0.5069272287029916
+      }
+    ],
+    "1": [
+      {
+        "index": 68,
+        "comment": "This price nice watch... READ MORE",
+        "cleaned_text": "this price nice watch. read more",
+        "rating": 4,
+        "similarity_to_center": 0.5032236980918255,
+        "avg_similarity_in_cluster": 0.10148826829292064
+      },
+      {
+        "index": 37,
+        "comment": "Nice watch, READ MORE",
+        "cleaned_text": "nice watch, read more",
+        "rating": 5,
+        "similarity_to_center": 0.4942824341594827,
+        "avg_similarity_in_cluster": 0.09968502771366272
+      },
+      {
+        "index": 376,
+        "comment": "Nice ❣️❣️  watch READ MORE",
+        "cleaned_text": "nice watch read more",
+        "rating": 5,
+        "similarity_to_center": 0.4942824341594827,
+        "avg_similarity_in_cluster": 0.09968502771366272
+      }
+    ],
+    "2": [
+      {
+        "index": 152,
+        "comment": "Value for money READ MORE",
+        "cleaned_text": "value for money read more",
+        "rating": 3,
+        "similarity_to_center": 0.8812238299069001,
+        "avg_similarity_in_cluster": 0.4833880265793199
+      },
+      {
+        "index": 72,
+        "comment": "Value of money READ MORE",
+        "cleaned_text": "value of money read more",
+        "rating": 4,
+        "similarity_to_center": 0.8812238299069001,
+        "avg_similarity_in_cluster": 0.4833880265793199
+      },
+      {
+        "index": 76,
+        "comment": "Value for money. READ MORE",
+        "cleaned_text": "value for money. read more",
+        "rating": 5,
+        "similarity_to_center": 0.8812238299069001,
+        "avg_similarity_in_cluster": 0.4833880265793199
+      }
+    ],
+    "3": [
+      {
+        "index": 373,
+        "comment": "Nice 😊👍 product READ MORE",
+        "cleaned_text": "nice product read more",
+        "rating": 4,
+        "similarity_to_center": 0.8696676625958439,
+        "avg_similarity_in_cluster": 0.5020900465638238
+      },
+      {
+        "index": 359,
+        "comment": "Nice product// READ MORE",
+        "cleaned_text": "nice product read more",
+        "rating": 4,
+        "similarity_to_center": 0.8696676625958439,
+        "avg_similarity_in_cluster": 0.5020900465638238
+      },
+      {
+        "index": 368,
+        "comment": "Very nice product👌 READ MORE",
+        "cleaned_text": "very nice product read more",
+        "rating": 4,
+        "similarity_to_center": 0.8696676625958439,
+        "avg_similarity_in_cluster": 0.5020900465638238
+      }
+    ],
+    "4": [
+      {
+        "index": 202,
+        "comment": "Amazing product 👍 READ MORE",
+        "cleaned_text": "amazing product read more",
+        "rating": 5,
+        "similarity_to_center": 0.8860105184194137,
+        "avg_similarity_in_cluster": 0.5136372893989408
+      },
+      {
+        "index": 245,
+        "comment": "Amazing product  👏🏻 READ MORE",
+        "cleaned_text": "amazing product read more",
+        "rating": 5,
+        "similarity_to_center": 0.8860105184194137,
+        "avg_similarity_in_cluster": 0.5136372893989408
+      },
+      {
+        "index": 17,
+        "comment": "Amazing product READ MORE",
+        "cleaned_text": "amazing product read more",
+        "rating": 5,
+        "similarity_to_center": 0.8860105184194137,
+        "avg_similarity_in_cluster": 0.5136372893989408
+      }
+    ]
+  },
+  "cluster_labels": [
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    4,
+    1,
+    1,
+    2,
+    3,
+    1,
+    4,
+    3,
+    1,
+    0,
+    2,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2,
+    1,
+    0,
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    3,
+    1,
+    1,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    4,
+    1,
+    3,
+    1,
+    0,
+    4,
+    0,
+    1,
+    1,
+    3,
+    4,
+    2,
+    1,
+    4,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    4,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    4,
+    1,
+    0,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    4,
+    1,
+    3,
+    3,
+    2,
+    3,
+    4,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    3,
+    2,
+    0,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    4,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    3,
+    4,
+    1,
+    1,
+    1,
+    3,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    3,
+    3,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    4,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    2,
+    4,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    3,
+    0,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    2,
+    3,
+    0,
+    0,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    2,
+    1
+  ]
+}

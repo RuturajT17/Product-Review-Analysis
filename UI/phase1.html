@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 1: Data Acquisition & Preprocessing - Product Review Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family+: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .meta-info {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .meta-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .meta-item .label {
+            font-size: 0.9em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .meta-item .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 5px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 2em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title .icon {
+            font-size: 1.2em;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-box .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box .stat-label {
+            font-size: 1.1em;
+            color: #666;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar-container {
+            margin: 15px 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 30px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            transition: width 1s ease;
+        }
+        
+        .step-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .step-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-left: 5px solid #28a745;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-list li::before {
+            content: "✓";
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .language-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .language-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .language-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .language-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .flag {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffd700 0%, #ffed4e 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .info-box.warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+        
+        .info-box.success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .info-box h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #667eea;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .meta-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Phase 1: Data Acquisition & Preprocessing</h1>
+            <p>Noise Colorfit Icon 2 Smartwatch - Flipkart Reviews Analysis</p>
+        </header>
+        
+        <div class="meta-info">
+            <div class="meta-item">
+                <div class="label">Total Reviews</div>
+                <div class="value">400</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">After Cleaning</div>
+                <div class="value">398</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">Pages Scraped</div>
+                <div class="value">46</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">Uniqueness</div>
+                <div class="value">99.5%</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">Languages</div>
+                <div class="value">13</div>
+            </div>
+            <div class="meta-item">
+                <div class="label">Translated</div>
+                <div class="value">48</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Step 1: Review Extraction -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">🔍</span>
+                    Step 1: Review Extraction
+                </h2>
+                
+                <div class="card">
+                    <h3>Web Scraping Results</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-value">400</div>
+                            <div class="stat-label">Reviews Scraped</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">46</div>
+                            <div class="stat-label">Pages Navigated</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">8.7</div>
+                            <div class="stat-label">Avg Reviews/Page</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">Duplicates Found</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box success">
+                        <h3>✅ Scraping Success</h3>
+                        <p>Successfully scraped <span class="highlight">400 unique reviews</span> from Flipkart's product page with real-time duplicate detection. Enhanced pagination handled dynamic content loading across 46 pages.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Language Detection & Translation -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">🌍</span>
+                    Step 2: Language Detection & Translation
+                </h2>
+                
+                <div class="card">
+                    <h3>Language Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="languageChart"></canvas>
+                    </div>
+                    
+                    <table class="language-table">
+                        <thead>
+                            <tr>
+                                <th>Language</th>
+                                <th>Code</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="flag">🇬🇧</span> English</td>
+                                <td>en</td>
+                                <td>352</td>
+                                <td>88.0%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇷🇴</span> Romanian</td>
+                                <td>ro</td>
+                                <td>11</td>
+                                <td>2.8%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇿🇦</span> Afrikaans</td>
+                                <td>af</td>
+                                <td>10</td>
+                                <td>2.5%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇮🇩</span> Indonesian</td>
+                                <td>id</td>
+                                <td>5</td>
+                                <td>1.3%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇩🇪</span> German</td>
+                                <td>de</td>
+                                <td>5</td>
+                                <td>1.3%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇫🇷</span> French</td>
+                                <td>fr</td>
+                                <td>5</td>
+                                <td>1.3%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇵🇭</span> Tagalog</td>
+                                <td>tl</td>
+                                <td>2</td>
+                                <td>0.5%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇭🇷</span> Croatian</td>
+                                <td>hr</td>
+                                <td>2</td>
+                                <td>0.5%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇸🇴</span> Somali</td>
+                                <td>so</td>
+                                <td>2</td>
+                                <td>0.5%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🏴</span> Welsh</td>
+                                <td>cy</td>
+                                <td>2</td>
+                                <td>0.5%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇹🇷</span> Turkish</td>
+                                <td>tr</td>
+                                <td>1</td>
+                                <td>0.3%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇨🇿</span> Czech</td>
+                                <td>cs</td>
+                                <td>1</td>
+                                <td>0.3%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="flag">🇪🇸</span> Catalan</td>
+                                <td>ca</td>
+                                <td>2</td>
+                                <td>0.5%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="info-box">
+                        <h3>🔧 Translation Method</h3>
+                        <p><strong>Library:</strong> deep-translator (GoogleTranslator)<br>
+                        <strong>Approach:</strong> Statistical Machine Translation (SMT)<br>
+                        <strong>Reviews Translated:</strong> 48 out of 400 (12%)<br>
+                        <strong>Success Rate:</strong> 100% (0 failed translations)</p>
+                    </div>
+                    
+                    <div class="info-box warning">
+                        <h3>⚠️ Translation Limitations</h3>
+                        <ul>
+                            <li>Subtle sentiment nuances may be lost in translation</li>
+                            <li>Idioms and colloquialisms may not translate perfectly</li>
+                            <li>Requires internet connection for API calls</li>
+                            <li>Subject to API rate limits</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Data Cleaning -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">🧹</span>
+                    Step 3: Data Cleaning & Normalization
+                </h2>
+                
+                <div class="card">
+                    <h3>Cleaning Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-value">400</div>
+                            <div class="stat-label">Input Reviews</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Duplicates Removed</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">398</div>
+                            <div class="stat-label">Final Dataset</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">43%</div>
+                            <div class="stat-label">Token Reduction</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Text Processing Pipeline</h3>
+                    <ul class="step-list">
+                        <li>Character Encoding Fixes (UTF-8 normalization)</li>
+                        <li>Noise Removal (HTML tags, URLs, special characters)</li>
+                        <li>Case Normalization (lowercase conversion)</li>
+                        <li>Tokenization (word and sentence splitting)</li>
+                        <li>Stop Word Removal (removed common words)</li>
+                        <li>Lemmatization (WordNetLemmatizer - preserves semantic meaning)</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 30px;">Token Analysis</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Average Tokens Before Cleaning</span>
+                            <span>15.41 words</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;">100%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Average Tokens After Cleaning</span>
+                            <span>8.78 words</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 57%;">57%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>📖 Lemmatization vs Stemming</h3>
+                        <p><strong>Method Used:</strong> Lemmatization (WordNetLemmatizer)</p>
+                        <p><strong>Justification:</strong></p>
+                        <ul>
+                            <li>✅ Produces real dictionary words (better interpretability)</li>
+                            <li>✅ Better preserves semantic meaning</li>
+                            <li>✅ More suitable for sentiment analysis</li>
+                            <li>✅ Example: 'better' → 'good', 'running' → 'run'</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data Quality Summary -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">📈</span>
+                    Data Quality Summary
+                </h2>
+                
+                <div class="card">
+                    <div class="chart-container">
+                        <canvas id="qualityChart"></canvas>
+                    </div>
+                    
+                    <div class="info-box success">
+                        <h3>✅ High Data Quality Achieved</h3>
+                        <ul>
+                            <li><strong>Uniqueness:</strong> 99.5% (only 2 duplicates in 400 reviews)</li>
+                            <li><strong>Language Coverage:</strong> 88% English, 12% multilingual (translated)</li>
+                            <li><strong>Text Normalization:</strong> 43% noise reduction while preserving meaning</li>
+                            <li><strong>Encoding Issues:</strong> 0 (perfect UTF-8 handling)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Output Files -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">📁</span>
+                    Generated Output Files
+                </h2>
+                
+                <div class="card">
+                    <table class="language-table">
+                        <thead>
+                            <tr>
+                                <th>Filename</th>
+                                <th>Description</th>
+                                <th>Records</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>reviews.csv</strong></td>
+                                <td>Raw scraped reviews from Flipkart</td>
+                                <td>400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>reviews.json</strong></td>
+                                <td>Raw scraped reviews (JSON format)</td>
+                                <td>400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>reviews_translated.csv</strong></td>
+                                <td>Reviews with language detection & translation</td>
+                                <td>400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>reviews_translated.json</strong></td>
+                                <td>Translated reviews (JSON format)</td>
+                                <td>400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>reviews_cleaned.csv</strong></td>
+                                <td>Final cleaned & normalized dataset</td>
+                                <td>398</td>
+                            </tr>
+                            <tr>
+                                <td><strong>reviews_cleaned.json</strong></td>
+                                <td>Cleaned dataset (JSON format)</td>
+                                <td>398</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <h3>🎉 Phase 1 Completed Successfully!</h3>
+            <p>Dataset is now ready for Phase 2: Syntactic & Semantic Analysis</p>
+            <p style="margin-top: 15px;"><strong>400 Reviews</strong> scraped → <strong>398 unique reviews</strong> cleaned → <strong>13 languages</strong> processed → <strong>99.5% data quality</strong></p>
+            <div style="margin-top: 20px;">
+                <a href="phase2.html" class="btn">Proceed to Phase 2 →</a>
+                <a href="phase3.html" class="btn">Jump to Phase 3 →</a>
+                <a href="index.html" class="btn">View Full Report</a>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Language Distribution Chart
+        const languageCtx = document.getElementById('languageChart').getContext('2d');
+        const languageChart = new Chart(languageCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['English', 'Romanian', 'Afrikaans', 'Indonesian', 'German', 'French', 'Other'],
+                datasets: [{
+                    label: 'Reviews',
+                    data: [352, 11, 10, 5, 5, 5, 12],
+                    backgroundColor: [
+                        '#667eea',
+                        '#764ba2',
+                        '#f093fb',
+                        '#4facfe',
+                        '#43e97b',
+                        '#fa709a',
+                        '#feca57'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: {
+                                size: 14
+                            },
+                            padding: 15
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Language Distribution (400 Reviews)',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        },
+                        padding: 20
+                    }
+                }
+            }
+        });
+        
+        // Data Quality Chart
+        const qualityCtx = document.getElementById('qualityChart').getContext('2d');
+        const qualityChart = new Chart(qualityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Uniqueness', 'English Coverage', 'Translation Success', 'Encoding Quality'],
+                datasets: [{
+                    label: 'Quality Score (%)',
+                    data: [99.5, 88.0, 100.0, 100.0],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(118, 75, 162, 0.8)',
+                        'rgba(67, 233, 123, 0.8)',
+                        'rgba(250, 112, 154, 0.8)'
+                    ],
+                    borderColor: [
+                        '#667eea',
+                        '#764ba2',
+                        '#43e97b',
+                        '#fa709a'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            },
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Data Quality Metrics',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        },
+                        padding: 20
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

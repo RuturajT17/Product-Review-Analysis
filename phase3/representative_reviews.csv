@@ -1,0 +1,16 @@
+cluster_id,cluster_size,cluster_themes,rank_in_cluster,review_index,rating,similarity_to_center,comment,cleaned_text
+0,36,"good read, good, quality, good quality, quality read",1,58,4,0.9108494808677476,Good READ MORE,good read more
+0,36,"good read, good, quality, good quality, quality read",2,194,4,0.9108494808677476,Very good👍 READ MORE,very good read more
+0,36,"good read, good, quality, good quality, quality read",3,301,5,0.9108494808677476,Results good👍 READ MORE,results good read more
+1,264,"watch, nice, good, watch read, awesome",1,68,4,0.5032236980918255,This price nice watch... READ MORE,this price nice watch. read more
+1,264,"watch, nice, good, watch read, awesome",2,37,5,0.4942824341594827,"Nice watch, READ MORE","nice watch, read more"
+1,264,"watch, nice, good, watch read, awesome",3,376,5,0.4942824341594827,Nice ❣️❣️  watch READ MORE,nice watch read more
+2,35,"money, money read, value money, value, worth money",1,152,3,0.8812238299069001,Value for money READ MORE,value for money read more
+2,35,"money, money read, value money, value, worth money",2,72,4,0.8812238299069001,Value of money READ MORE,value of money read more
+2,35,"money, money read, value money, value, worth money",3,76,5,0.8812238299069001,Value for money. READ MORE,value for money. read more
+3,45,"product read, product, nice, nice product, good product",1,373,4,0.8696676625958439,Nice 😊👍 product READ MORE,nice product read more
+3,45,"product read, product, nice, nice product, good product",2,359,4,0.8696676625958439,Nice product// READ MORE,nice product read more
+3,45,"product read, product, nice, nice product, good product",3,368,4,0.8696676625958439,Very nice product👌 READ MORE,very nice product read more
+4,18,"amazing, amazing product, product, product read, amazing read",1,202,5,0.8860105184194137,Amazing product 👍 READ MORE,amazing product read more
+4,18,"amazing, amazing product, product, product read, amazing read",2,245,5,0.8860105184194137,Amazing product  👏🏻 READ MORE,amazing product read more
+4,18,"amazing, amazing product, product, product read, amazing read",3,17,5,0.8860105184194137,Amazing product READ MORE,amazing product read more
